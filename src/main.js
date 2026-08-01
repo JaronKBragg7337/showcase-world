@@ -138,6 +138,8 @@ renderer.toneMappingExposure = 1.12;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 
+const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 800);
 camera.position.set(104, 74, 112);
 camera.rotation.order = 'YXZ';
@@ -221,11 +223,23 @@ function baseTexture(key) {
     const meta = materialCatalog[key];
     let resolveTexture;
     const ready = new Promise((resolve) => { resolveTexture = resolve; });
-    const texture = textureLoader.load(`/assets/materials/${meta.file}`, (loadedTexture) => {
-      loadedTexture.colorSpace = THREE.SRGBColorSpace;
-      loadedTexture.needsUpdate = true;
-      resolveTexture(loadedTexture);
-    });
+    const texture = textureLoader.load(
+      assetUrl(`assets/materials/${meta.file}`),
+      (loadedTexture) => {
+        loadedTexture.colorSpace = THREE.SRGBColorSpace;
+        loadedTexture.needsUpdate = true;
+        resolveTexture(loadedTexture);
+      },
+      undefined,
+      (error) => {
+        console.warn(`Surface map ${meta.file} unavailable; using procedural fallback`, error);
+        const fallback = proceduralTexture('surface-fallback');
+        texture.image = fallback.image;
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.needsUpdate = true;
+        resolveTexture(texture);
+      },
+    );
     texture.wrapS = THREE.RepeatWrapping;
     texture.wrapT = THREE.RepeatWrapping;
     texture.anisotropy = Math.min(8, maxAnisotropy);
@@ -1146,7 +1160,10 @@ const modkitFileNames = [
 async function loadKitModules() {
   let tesseraCatalog = null;
   try {
-    tesseraCatalog = await fetch('/assets/tessera/catalog.json').then((response) => response.json());
+    tesseraCatalog = await fetch(assetUrl('assets/tessera/catalog.json')).then((response) => {
+      if (!response.ok) throw new Error(`catalog request failed (${response.status})`);
+      return response.json();
+    });
   } catch {
     tesseraCatalog = { assets: [] };
   }
@@ -1155,7 +1172,7 @@ async function loadKitModules() {
   let loaded = 0;
   const loadOne = async (file, source, materialKey) => {
     try {
-      const gltf = await loader.loadAsync(`/assets/${source}/${file}`);
+      const gltf = await loader.loadAsync(assetUrl(`assets/${source}/${file}`));
       const root = gltf.scene;
       root.traverse((object) => {
         if (!object.isMesh) return;
