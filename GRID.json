@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "0.1.0",
+  "units": "meters",
+  "upAxis": "Y",
+  "northAxis": "-Z",
+  "eastAxis": "+X",
+  "cellSize": 4,
+  "levelHeight": 3,
+  "origin": { "x": -160, "y": 0, "z": -128 },
+  "levelPrefix": "L",
+  "columnPrefix": "H",
+  "rowPrefix": "R",
+  "columnAxis": "worldX",
+  "rowAxis": "worldZ",
+  "sceneBounds": {
+    "min": { "x": -160, "y": 0, "z": -128 },
+    "max": { "x": 160, "y": 108, "z": 128 }
+  },
+  "addressExamples": ["L0-H20-R12", "L4-H40-R32", "L20-H62-R18"]
+}

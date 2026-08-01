@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "0.1.0",
+  "sceneId": "NORTHSTAR-DISTRICT",
+  "name": "Northstar District",
+  "sceneType": "downtown-material-showcase",
+  "purpose": "A large, inspectable Three.js city proving material reuse, modular placement, and deterministic QA.",
+  "coordinateSystem": {
+    "units": "meters",
+    "upAxis": "Y",
+    "northAxis": "-Z",
+    "eastAxis": "+X",
+    "rotationOrder": "YXZ"
+  },
+  "sceneBounds": { "min": { "x": -160, "y": 0, "z": -128 }, "max": { "x": 160, "y": 108, "z": 128 } },
+  "grid": "GRID.json",
+  "constraints": "CONSTRAINTS.json",
+  "assetSources": [
+    "surface-material-lab/src/assets",
+    "tessera-worldkit/build/catalog.json",
+    "asset-pack-ue-threejs-blender-unity/exports/GLTF"
+  ],
+  "runtimeFeatures": ["showcase-camera", "walk-mode", "auto-city-pass", "beauty-mode", "inspection-mode", "grid-labels", "collision-proxy-overlay", "runtime-validation", "state-export"]
+}

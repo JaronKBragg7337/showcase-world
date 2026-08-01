@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "0.1.0",
+  "defaultToleranceMeters": 0.05,
+  "checks": [
+    { "type": "stable_id", "severity": "CRITICAL", "condition": "every record has a unique stable asset ID" },
+    { "type": "grid_address", "severity": "HIGH", "condition": "every record derives an L0-H##-R## address from world position" },
+    { "type": "floating_asset", "severity": "HIGH", "condition": "the authored base datum is within 0.05m of its support" },
+    { "type": "buried_asset", "severity": "HIGH", "condition": "the authored base does not penetrate its support by more than 0.05m" },
+    { "type": "collision_proxy_mismatch", "severity": "HIGH", "condition": "proxy extents fit visible extents within 0.40m" },
+    { "type": "intersection", "severity": "HIGH", "condition": "independent solid records do not occupy the same volume" },
+    { "type": "outside_scene_bounds", "severity": "HIGH", "condition": "records remain inside the declared city bounds" }
+  ]
+}
