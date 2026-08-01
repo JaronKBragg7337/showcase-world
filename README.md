@@ -1,9 +1,17 @@
-# Northstar District / Tessera City Atlas
+# Showcase World / Northstar District
 
-Northstar District is a standalone Three.js showcase built as a material-first,
+Showcase World is a standalone Three.js showcase built as a material-first,
 inspection-ready downtown. It combines real photographed Surface Material Lab
 maps with a deterministic city grid, stable asset IDs, collision proxies, and
 curated CC0 GLB modules from Tessera Worldkit and ModKit.
+
+## Live showcase
+
+[Open Showcase World](https://jaronkbragg7337.github.io/showcase-world/)
+
+The public demo runs without an account or local installation. The source and
+inspection contracts remain available in this repository for reproduction and
+extension.
 
 ## What is here
 
