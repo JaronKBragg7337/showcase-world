@@ -15,7 +15,7 @@
   "grid": "GRID.json",
   "constraints": "CONSTRAINTS.json",
   "assetSources": [
-    "surface-material-lab/src/assets",
+    "surface-material-lab/src/assets -> public/assets/materials/source + 1024px desktop / 512px mobile WebP runtime derivatives",
     "tessera-worldkit/build/catalog.json",
     "asset-pack-ue-threejs-blender-unity/exports/GLTF"
   ],

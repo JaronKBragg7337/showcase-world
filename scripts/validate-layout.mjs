@@ -15,10 +15,12 @@ assert.equal(grid.sceneBounds.min.x, -160);
 assert.equal(grid.sceneBounds.max.x, 160);
 
 const requiredAssets = [
-  'public/assets/materials/dark-asphalt.jpg',
-  'public/assets/materials/sidewalk-concrete.jpg',
-  'public/assets/materials/brick-wall.jpg',
-  'public/assets/materials/broadleaf.jpg',
+  'public/assets/materials/dark-asphalt.webp',
+  'public/assets/materials/sidewalk-concrete.webp',
+  'public/assets/materials/brick-wall.webp',
+  'public/assets/materials/broadleaf.webp',
+  'public/assets/materials/mobile/dark-asphalt.webp',
+  'public/assets/materials/source/dark-asphalt.jpg',
   'public/assets/tessera/catalog.json',
   'public/assets/tessera/wall.straight.4m.glb',
   'public/assets/modkit/SM_Wall_Damaged_4m.glb',

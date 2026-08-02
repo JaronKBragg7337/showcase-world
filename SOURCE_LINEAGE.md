@@ -9,8 +9,10 @@ runtime ideas needed for a city-scale showcase.
 Used for the runtime base-color maps and material-card vocabulary. The app keeps
 the source material IDs (`MAT-ASPHALT-0001`, `MAT-CONCRETE-0003`, etc.) on
 selected asset records and applies repeat, roughness, and lightweight bump
-response at runtime. The map package is the smaller processed runtime crop;
-large original source photographs remain in the source repository.
+response at runtime. Original 2048px JPGs are preserved under
+`public/assets/materials/source`; desktop uses 1024px WebP derivatives from
+`public/assets/materials`, while the mobile preset uses separate 512px WebP
+derivatives from `public/assets/materials/mobile`.
 
 ## Cinematic Inspection Lab
 
