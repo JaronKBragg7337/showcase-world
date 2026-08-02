@@ -19,9 +19,14 @@ extension.
   sidewalks, crossings, street lights, trees, vehicles, a civic plaza, and a
   varied high-rise core.
 - 16 runtime surface maps from Surface Material Lab, wrapped onto roads,
-  sidewalks, walls, roofs, trees, planters, and kit modules. Roughness and bump
-  response remain lightweight browser estimates, matching the source lab's
-  prototype stance.
+  sidewalks, walls, roofs, trees, planters, and kit modules. Original photos
+  stay preserved separately; desktop receives 1024px WebP derivatives and the
+  mobile preset receives 512px derivatives. Roughness and bump response remain
+  lightweight browser estimates, matching the source lab's prototype stance.
+- Performance presets batch repeated roads, windows, buildings, trees,
+  vehicles, and streetlights. Mobile disables diagnostic layers until
+  Inspection mode is requested, caps pixel ratio at 1, and uses lightweight
+  textured materials with static shadows disabled.
 - Showcase camera presets, a cinematic city pass, and first-person walk mode.
   Walk mode uses `WASD`, `Q/E`, and `Shift`; click the viewport to capture the
   cursor and press `Esc` to release it.

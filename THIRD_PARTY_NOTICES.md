@@ -5,9 +5,11 @@
 Repository: <https://github.com/JaronKBragg7337/surface-material-lab>
 
 Source code is MIT. The repository documents the supplied user-authored source
-photographs as CC0-1.0 at the owner's direction. Northstar includes processed
-runtime crops from `src/assets` and preserves their material IDs in the app's
-source dossier.
+photographs as CC0-1.0 at the owner's direction. Northstar preserves the
+supplied 2048px JPGs under `public/assets/materials/source` and ships 1024px
+desktop WebP runtime derivatives under `public/assets/materials` plus 512px
+mobile WebP derivatives under `public/assets/materials/mobile`; material IDs
+remain in the app's source dossier.
 
 ## Cinematic Inspection Lab
 
